@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Library Management System</h1>
+    <p id="stats"></p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Add a book</h2>
+      <form id="book-form">
+        <label>Title <input id="title" required></label>
+        <label>Author <input id="author" required></label>
+        <label>ISBN <input id="isbn" required></label>
+        <button type="submit">Add book</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Books</h2>
+      <input id="search" type="search" placeholder="Search by title, author or ISBN">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Title</th><th>Author</th><th>ISBN</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="book-list"></tbody>
+        </table>
+      </div>
+      <p id="empty" hidden>No books yet. Add your first book above.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
