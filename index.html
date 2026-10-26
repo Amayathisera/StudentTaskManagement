@@ -1,44 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Library Management System</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LibraryMS | Library Management System</title>
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Library Management System</h1>
-    <p id="stats"></p>
-  </header>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Library<span>MS</span></h2>
+            <p>Library Management System</p>
+        </div>
+        <nav>
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#books" class="nav-link">Manage Books</a>
+            <a href="#lending" class="nav-link">Lending Records</a>
+        </nav>
+        <div class="sidebar-footer">
+            <p>SCM Practical Project</p>
+            <small>Version 1.0</small>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-header">
+            <div>
+                <h1>Library Management System</h1>
+                <p>Manage your library books and lending records.</p>
+            </div>
+            <div class="admin-badge">
+                Library Admin
+            </div>
+        </header>
 
-  <main>
-    <section class="panel">
-      <h2>Add a book</h2>
-      <form id="book-form">
-        <label>Title <input id="title" required></label>
-        <label>Author <input id="author" required></label>
-        <label>ISBN <input id="isbn" required></label>
-        <button type="submit">Add book</button>
-      </form>
-      <p id="message" role="status"></p>
-    </section>
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+            <div class="section-heading">
+                <h2>Dashboard Overview</h2>
+                <p>Quick summary of your library</p>
+            </div>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <p>Total Books</p>
+                    <h2 id="totalBooks">0</h2>
+                    <span>Books in library</span>
+                </div>
+                <div class="stat-card">
+                    <p>Available Books</p>
+                    <h2 id="availableBooks">0</h2>
+                    <span>Ready to borrow</span>
+                </div>
+                <div class="stat-card">
+                    <p>Borrowed Books</p>
+                    <h2 id="borrowedBooks">0</h2>
+                    <span>Currently borrowed</span>
+                </div>
+            </div>
+        </section>
 
-    <section class="panel">
-      <h2>Books</h2>
-      <input id="search" type="search" placeholder="Search by title, author or ISBN">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Title</th><th>Author</th><th>ISBN</th><th>Status</th><th>Actions</th></tr>
-          </thead>
-          <tbody id="book-list"></tbody>
-        </table>
-      </div>
-      <p id="empty" hidden>No books yet. Add your first book above.</p>
-    </section>
-  </main>
+        <!-- MANAGE BOOKS -->
+        <section id="books">
+            <div class="section-heading">
+                <h2>Manage Books</h2>
+                <p>Add, search, borrow and remove books.</p>
+            </div>
 
-  <script src="script.js"></script>
+            <!-- ADD BOOK FORM -->
+            <div class="card">
+                <h3>Add New Book</h3>
+                <form id="bookForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="bookTitle">Book Title</label>
+                            <input
+                                type="text"
+                                id="bookTitle"
+                                placeholder="Enter book title"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookAuthor">Author</label>
+                            <input
+                                type="text"
+                                id="bookAuthor"
+                                placeholder="Enter author name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookCategory">Category</label>
+                            <select id="bookCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Science">Science</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Literature">Literature</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookQuantity">Quantity</label>
+                            <input
+                                type="number"
+                                id="bookQuantity"
+                                min="1"
+                                placeholder="Enter quantity"
+                                required>
+                        </div>
+
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        + Add Book
+                    </button>
+                </form>
+            </div>
+
+            <!-- BOOK TABLE -->
+            <div class="card">
+                <div class="table-header">
+                    <h3>Book Collection</h3>
+                    <input
+                        type="text"
+                        id="searchBook"
+                        placeholder="Search books...">
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Total</th>
+                                <th>Available</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookTableBody">
+                            <!-- JavaScript displays books here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- LENDING RECORDS -->
+        <section id="lending">
+            <div class="section-heading">
+                <h2>Lending Records</h2>
+                <p>Track borrowed and returned books.</p>
+            </div>
+            <div class="card">
+                <h3>Borrowing History</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Borrower</th>
+                                <th>Borrow Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lendingTableBody">
+                            <!-- JavaScript displays records here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>LibraryMS | Software Configuration Management Project</p>
+        </footer>
+    </main>
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
 </body>
 </html>
