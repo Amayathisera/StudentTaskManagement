@@ -1,1 +1,21 @@
 
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary and log files
+*.tmp
+*.log
+
+# Sensitive environment variables
+.env
+.env.*
+
+# Node.js dependencies, if used
+node_modules/
+
+# Generated output, if used
+dist/
+build/
