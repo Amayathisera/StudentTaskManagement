@@ -9,3 +9,19 @@
 | **CI-03** | SCM Record Log (`scm-record.md`) | Documentation | Gayasha | v0.1 |
 | **CI-04** | Task Management Test Scenarios | Test artifact | Sathyadhi | v0.1 |
 | **CI-05** | Git Configuration & ignore rules (`.gitignore`) | Configuration | Development Team | v0.1 |
+
+
+
+Baseline Record
+
+Baseline ID: BL-01
+
+Version: v0.1.0
+
+Date: 2026-11-02
+
+Included Changes:
+
+CR-01
+
+Status: Approved
