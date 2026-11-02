@@ -1,97 +1,470 @@
-/* Change these colors to customize the website. */
-:root { --green:#246b4a;
-         --dark-green:#184e37; 
-         --pale-green:#eaf5ee; 
-         --background:#f6f8f6; 
-         --text:#26342d; 
-         --muted:#738078; 
-         --border:#e2e9e4; }
+/* =====================================
+   1. WEBSITE COLORS
+===================================== */
 
-* { box-sizing:border-box; }
+:root {
+    --green: #246b4a;
+    --dark-green: #184e37;
+    --pale-green: #eaf5ee;
+    --background: #f6f8f6;
+    --text: #26342d;
+    --muted: #738078;
+    --border: #e2e9e4;
+}
 
-body { margin:0; 
-       font-family:Arial,Helvetica,sans-serif; 
-       background:var(--background); 
-       color:var(--text); 
-       font-size:14px; }
+/* =====================================
+   2. GENERAL STYLES
+===================================== */
 
-.topbar { height:72px; 
-          padding:0 max(5%,calc((100% - 1150px)/2)); 
-          background:#fff; 
-          border-bottom:1px solid var(--border); 
-          display:flex; 
-          align-items:center; 
-          justify-content:space-between; }
+* {
+    box-sizing: border-box;
+}
 
-.brand { font-size:22px; 
-         font-weight:800; 
-         letter-spacing:-.7px; }
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+}
 
-.brand span:last-child { color:var(--green); }
+/* =====================================
+   3. TOP NAVIGATION BAR
+===================================== */
 
-.brand-icon { background:var(--green); 
-             color:#fff; 
-             padding:7px 11px; 
-             border-radius:9px; 
-             margin-right:8px; }
+.topbar {
+    height: 72px;
+    padding: 0 max(5%, calc((100% - 1150px)/2));
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-.top-label,.subtext { color:var(--muted); }
+.brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
 
-.container { max-width:1150px; 
-             margin:auto; 
-             padding:45px 22px; }
+.brand span:last-child {
+    color: var(--green);
+}
 
-.page-heading,.panel-title { display:flex; 
-                             justify-content:space-between; 
-                             align-items:center; 
-                             gap:20px; }
+.brand-icon {
+    background: var(--green);
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 9px;
+    margin-right: 8px;
+}
 
-.eyebrow { color:var(--green); font-size:11px; font-weight:700; letter-spacing:2px; }
+.top-label,
+.subtext {
+    color: var(--muted);
+}
 
-h1 { font-size:30px; margin:8px 0; letter-spacing:-.8px; } h2 { font-size:19px; margin:0 0 8px; }
+/* =====================================
+   4. MAIN CONTAINER
+===================================== */
 
-.subtext { margin:6px 0; line-height:1.5; }
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 22px;
+}
 
-.btn { border:0; padding:11px 17px; border-radius:7px; font-weight:700; cursor:pointer; font-size:13px; }
+.page-heading,
+.panel-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
 
-.btn-primary { background:var(--green); color:#fff; } .btn-primary:hover { background:var(--dark-green); }
+.eyebrow {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
 
-.btn-light { background:var(--pale-green); color:var(--green); } .btn-light:hover { background:#d7ebde; }
+h1 {
+    font-size: 30px;
+    margin: 8px 0;
+    letter-spacing: -0.8px;
+}
 
-.btn-danger { background:#fff0ed; color:#b44536; } .btn-danger:hover { background:#ffe1db; }
+h2 {
+    font-size: 19px;
+    margin: 0 0 8px;
+}
 
-.btn:disabled { opacity:.4; cursor:not-allowed; }
+.subtext {
+    margin: 6px 0;
+    line-height: 1.5;
+}
 
-.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin:30px 0; }
+/* =====================================
+   5. BUTTONS
+===================================== */
 
-.stat-card,.panel { background:#fff; border:1px solid var(--border); border-radius:11px; }
+.btn {
+    border: 0;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+}
 
-.stat-card { padding:23px; border-top:3px solid var(--green); }
+.btn-primary {
+    background: var(--green);
+    color: #fff;
+}
 
-.stat-card p { color:var(--muted); font-weight:600; margin:0 0 16px; }
+.btn-primary:hover {
+    background: var(--dark-green);
+}
 
-.stat-card strong { display:block; font-size:32px; color:var(--dark-green); margin-bottom:10px; }
+.btn-light {
+    background: var(--pale-green);
+    color: var(--green);
+}
 
-.stat-card small { color:var(--muted); }
+.btn-light:hover {
+    background: #d7ebde;
+}
 
-.panel { padding:26px; margin-bottom:24px; }
+.btn-danger {
+    background: #fff0ed;
+    color: #b44536;
+}
 
-.panel-title { margin-bottom:20px; }
+.btn-danger:hover {
+    background: #ffe1db;
+}
 
-.search,input,select { border:1px solid #d5ded8; border-radius:7px; padding:11px 12px; font:inherit; background:white; }
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
 
-.search { width:260px; } input:focus,select:focus { outline:2px solid #a8d5b9; border-color:var(--green); }
-.book-form { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
-.book-form label { display:flex; flex-direction:column; gap:7px; font-weight:600; }
-.book-form .btn { justify-self:start; }
-.text-button { background:none; border:0; color:var(--green); cursor:pointer; font-weight:700; }
-.table-wrap { overflow-x:auto; } table { width:100%; border-collapse:collapse; text-align:left; }
-th { font-size:11px; letter-spacing:.6px; color:var(--muted); background:#f7faf8; }
-th,td { padding:15px 12px; border-bottom:1px solid var(--border); }
-td { vertical-align:middle; } .book-name { font-weight:700; } .book-author { display:block; color:var(--muted); margin-top:5px; font-size:12px; }
-.badge { display:inline-block; background:var(--pale-green); color:var(--green); padding:6px 9px; border-radius:5px; font-size:12px; }
-.badge-returned { background:#eef1f3; color:#64717a; } .actions { display:flex; gap:7px; flex-wrap:wrap; }
-.actions .btn { padding:8px 10px; font-size:12px; } .empty { text-align:center; padding:25px; color:var(--muted); }
-.hidden { display:none; } footer { text-align:center; padding:15px; color:var(--muted); font-size:12px; }
-@media(max-width:800px) { .stats { grid-template-columns:repeat(2,1fr); } .page-heading,.panel-title { align-items:flex-start; flex-direction:column; } .search { width:100%; } }
-@media(max-width:500px) { .stats,.book-form { grid-template-columns:1fr; } .top-label { display:none; } h1 { font-size:25px; } .container { padding:25px 14px; } .panel { padding:16px; } }
+/* =====================================
+   6. DASHBOARD STATISTICS
+===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.stat-card,
+.panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.stat-card {
+    padding: 23px;
+    border-top: 3px solid var(--green);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 32px;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+.stat-card small {
+    color: var(--muted);
+}
+
+/* =====================================
+   7. PANELS
+===================================== */
+
+.panel {
+    padding: 26px;
+    margin-bottom: 24px;
+}
+
+.panel-title {
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   8. INPUT FIELDS
+===================================== */
+
+.search,
+input,
+select {
+    border: 1px solid #d5ded8;
+    border-radius: 7px;
+    padding: 11px 12px;
+    font: inherit;
+    background: white;
+}
+
+.search {
+    width: 260px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #a8d5b9;
+    border-color: var(--green);
+}
+
+/* =====================================
+   9. SEARCH AND CATEGORY FILTER
+   NEW FEATURE
+===================================== */
+
+/* Keep search bar and dropdown side by side */
+.search-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Search input */
+.search-filters .search {
+    width: 240px;
+}
+
+/* Category dropdown */
+.category-filter {
+    width: 170px;
+    padding: 11px 12px;
+    border: 1px solid #d5ded8;
+    border-radius: 7px;
+    background-color: #fff;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Dropdown hover */
+.category-filter:hover {
+    border-color: var(--green);
+}
+
+/* Dropdown focus */
+.category-filter:focus {
+    outline: 2px solid #a8d5b9;
+    border-color: var(--green);
+}
+
+/* =====================================
+   10. ADD BOOK FORM
+===================================== */
+
+.book-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.book-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-weight: 600;
+}
+
+.book-form .btn {
+    justify-self: start;
+}
+
+.text-button {
+    background: none;
+    border: 0;
+    color: var(--green);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* =====================================
+   11. BOOK TABLE
+===================================== */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    background: #f7faf8;
+}
+
+th,
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    vertical-align: middle;
+}
+
+.book-name {
+    font-weight: 700;
+}
+
+.book-author {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+/* =====================================
+   12. STATUS BADGES
+===================================== */
+
+.badge {
+    display: inline-block;
+    background: var(--pale-green);
+    color: var(--green);
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.badge-returned {
+    background: #eef1f3;
+    color: #64717a;
+}
+
+/* =====================================
+   13. TABLE ACTION BUTTONS
+===================================== */
+
+.actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.actions .btn {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+/* =====================================
+   14. EMPTY MESSAGES
+===================================== */
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+/* =====================================
+   15. HIDDEN ELEMENTS
+===================================== */
+
+.hidden {
+    display: none;
+}
+
+/* =====================================
+   16. FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =====================================
+   17. RESPONSIVE DESIGN
+===================================== */
+
+/* Tablets */
+@media (max-width: 800px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .page-heading,
+    .panel-title {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-filters {
+        width: 100%;
+    }
+
+    .search-filters .search {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .category-filter {
+        width: 170px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 500px) {
+
+    .stats,
+    .book-form {
+        grid-template-columns: 1fr;
+    }
+
+    .top-label {
+        display: none;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        padding: 25px 14px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    /* Stack search and category dropdown */
+    .search-filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .search-filters .search,
+    .category-filter {
+        width: 100%;
+    }
+}
