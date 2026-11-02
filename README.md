@@ -66,3 +66,5 @@ scm-project/
 ## Project Status
 
 Version 0.1 - Initial Development
+
+Version 0.2 - Initial Development
