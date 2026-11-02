@@ -7,7 +7,7 @@ Requested by: Student
 Date: 2026-11-02
 
 Description:
-Add a search feature to find tasks.
+Add a search feature by category.
 
 Reason:
 To help students find tasks easily.
