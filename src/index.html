@@ -6,49 +6,244 @@
   <title>LibraryMS | Library Management</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
   <header class="topbar">
-    <div class="brand"><span class="brand-icon">▤</span> Library<span>MS</span></div>
+    <div class="brand">
+      <span class="brand-icon">▤</span>
+      Library<span>MS</span>
+    </div>
     <span class="top-label">Library Management System</span>
   </header>
 
   <main class="container">
+
+    <!-- PAGE HEADING -->
     <div class="page-heading">
-      <div><p class="eyebrow">LIBRARY OVERVIEW</p><h1>Manage your library</h1><p class="subtext">Keep track of books, availability and lending records.</p></div>
-      <button class="btn btn-primary" id="showAddForm">+ Add New Book</button>
+      <div>
+        <p class="eyebrow">LIBRARY OVERVIEW</p>
+        <h1>Manage your library</h1>
+        <p class="subtext">
+          Keep track of books, availability and lending records.
+        </p>
+      </div>
+
+      <button class="btn btn-primary" id="showAddForm">
+        + Add New Book
+      </button>
     </div>
 
+
+    <!-- DASHBOARD STATISTICS -->
     <section class="stats" aria-label="Library statistics">
-      <article class="stat-card"><p>Total Copies</p><strong id="totalBooks">0</strong><small>Books in collection</small></article>
-      <article class="stat-card"><p>Available Copies</p><strong id="availableBooks">0</strong><small>Ready to borrow</small></article>
-      <article class="stat-card"><p>Borrowed Copies</p><strong id="borrowedBooks">0</strong><small>Currently on loan</small></article>
-      <article class="stat-card"><p>Book Titles</p><strong id="totalTitles">0</strong><small>Unique entries</small></article>
+
+      <article class="stat-card">
+        <p>Total Copies</p>
+        <strong id="totalBooks">0</strong>
+        <small>Books in collection</small>
+      </article>
+
+      <article class="stat-card">
+        <p>Available Copies</p>
+        <strong id="availableBooks">0</strong>
+        <small>Ready to borrow</small>
+      </article>
+
+      <article class="stat-card">
+        <p>Borrowed Copies</p>
+        <strong id="borrowedBooks">0</strong>
+        <small>Currently on loan</small>
+      </article>
+
+      <article class="stat-card">
+        <p>Book Titles</p>
+        <strong id="totalTitles">0</strong>
+        <small>Unique entries</small>
+      </article>
+
     </section>
 
+
+    <!-- ADD BOOK FORM -->
     <section class="panel hidden" id="addBookPanel">
-      <div class="panel-title"><h2>Add a new book</h2><button class="text-button" id="cancelAdd">Cancel</button></div>
+
+      <div class="panel-title">
+        <h2>Add a new book</h2>
+
+        <button class="text-button" id="cancelAdd">
+          Cancel
+        </button>
+      </div>
+
       <form id="bookForm" class="book-form">
-        <label>Book Title <input id="bookTitle" required maxlength="100" placeholder="e.g. Clean Code"></label>
-        <label>Author <input id="bookAuthor" required maxlength="100" placeholder="e.g. Robert C. Martin"></label>
-        <label>Category <select id="bookCategory"><option>Programming</option><option>Science</option><option>Literature</option><option>History</option><option>Other</option></select></label>
-        <label>Number of Copies <input id="bookQuantity" type="number" min="1" max="999" value="1" required></label>
-        <button class="btn btn-primary" type="submit">Save Book</button>
+
+        <label>
+          Book Title
+          <input
+            id="bookTitle"
+            required
+            maxlength="100"
+            placeholder="e.g. Clean Code">
+        </label>
+
+        <label>
+          Author
+          <input
+            id="bookAuthor"
+            required
+            maxlength="100"
+            placeholder="e.g. Robert C. Martin">
+        </label>
+
+        <label>
+          Category
+
+          <select id="bookCategory">
+            <option>Programming</option>
+            <option>Science</option>
+            <option>Literature</option>
+            <option>History</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>
+          Number of Copies
+          <input
+            id="bookQuantity"
+            type="number"
+            min="1"
+            max="999"
+            value="1"
+            required>
+        </label>
+
+        <button class="btn btn-primary" type="submit">
+          Save Book
+        </button>
+
       </form>
+
     </section>
 
+
+    <!-- BOOK COLLECTION -->
     <section class="panel">
-      <div class="panel-title"><div><h2>Book Collection</h2><p class="subtext">Browse and manage your library books.</p></div><input id="searchInput" class="search" placeholder="Search title or author..." aria-label="Search books"></div>
-      <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>CATEGORY</th><th>TOTAL</th><th>AVAILABLE</th><th>ACTIONS</th></tr></thead><tbody id="bookTable"></tbody></table></div>
-      <p id="emptyBooks" class="empty hidden">No books found. Add a book to get started.</p>
+
+      <div class="panel-title">
+
+        <div>
+          <h2>Book Collection</h2>
+          <p class="subtext">
+            Browse and manage your library books.
+          </p>
+        </div>
+
+        <!-- SEARCH AND CATEGORY FILTER -->
+        <div class="search-filters">
+
+          <!-- Search by title or author -->
+          <input
+            id="searchInput"
+            class="search"
+            placeholder="Search title or author..."
+            aria-label="Search books">
+
+          <!-- NEW: Search by category -->
+          <select id="searchCategory" class="category-filter">
+
+            <option value="">All Categories</option>
+            <option value="Programming">Programming</option>
+            <option value="Science">Science</option>
+            <option value="Literature">Literature</option>
+            <option value="History">History</option>
+            <option value="Other">Other</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- BOOK TABLE -->
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>BOOK</th>
+              <th>CATEGORY</th>
+              <th>TOTAL</th>
+              <th>AVAILABLE</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody id="bookTable"></tbody>
+
+        </table>
+
+      </div>
+
+      <p id="emptyBooks" class="empty hidden">
+        No books found. Add a book to get started.
+      </p>
+
     </section>
 
+
+    <!-- LENDING RECORDS -->
     <section class="panel">
-      <div class="panel-title"><div><h2>Lending Records</h2><p class="subtext">Recent borrow and return activity.</p></div></div>
-      <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>BORROWER</th><th>BORROWED ON</th><th>RETURNED ON</th><th>STATUS / ACTION</th></tr></thead><tbody id="lendingTable"></tbody></table></div>
-      <p id="emptyLending" class="empty hidden">No lending records yet.</p>
+
+      <div class="panel-title">
+
+        <div>
+          <h2>Lending Records</h2>
+          <p class="subtext">
+            Recent borrow and return activity.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>BOOK</th>
+              <th>BORROWER</th>
+              <th>BORROWED ON</th>
+              <th>RETURNED ON</th>
+              <th>STATUS / ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody id="lendingTable"></tbody>
+
+        </table>
+
+      </div>
+
+      <p id="emptyLending" class="empty hidden">
+        No lending records yet.
+      </p>
+
     </section>
-    <footer>LibraryMS · CSE2552 Software Configuration Management Project</footer>
+
+
+    <!-- FOOTER -->
+    <footer>
+      LibraryMS · CSE2552 Software Configuration Management Project
+    </footer>
+
   </main>
+
   <script src="script.js"></script>
+
 </body>
 </html>
