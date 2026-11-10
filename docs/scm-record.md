@@ -24,3 +24,14 @@ Included Changes:
 - CR-01
 
 Status: Approved
+
+## Branching Strategy
+
+main:
+Stable integrated version.
+
+feature/CR-02-ui-update:
+UI development.
+
+feature/CR-03-validation:
+Validation development.
