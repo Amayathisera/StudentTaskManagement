@@ -68,3 +68,5 @@ scm-project/
 Version 0.1 - Initial Development
 
 Version 0.1.0 - Initial Development completed.
+
+Integration Test: PASS
