@@ -374,8 +374,56 @@ document.getElementById('searchCategory')
   .addEventListener('change', renderBooks);
 
 
+ // ======================================
+ // 12. THEME SELECTION
+ // ======================================
+
+// Get all theme buttons
+const themeButtons = document.querySelectorAll('.theme-btn');
+
+// Get saved theme from localStorage
+const savedTheme = localStorage.getItem('libraryms_theme');
+
+// Function to apply selected theme
+function applyTheme(theme) {
+
+    // Apply theme to the website
+    document.documentElement.setAttribute('data-theme', theme);
+
+    // Save selected theme
+    localStorage.setItem('libraryms_theme', theme);
+
+    // Highlight selected color circle
+    themeButtons.forEach(button => {
+
+        button.classList.toggle(
+            'active',
+            button.dataset.theme === theme
+        );
+
+    });
+
+}
+
+// Load saved theme when website opens
+applyTheme(savedTheme || 'green');
+
+// Listen for theme button clicks
+themeButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        const selectedTheme = button.dataset.theme;
+
+        applyTheme(selectedTheme);
+
+    });
+
+});
+
+
 // ======================================
-// 12. LOAD WEBSITE
+// 13. LOAD WEBSITE
 // ======================================
 
 render();

@@ -470,3 +470,152 @@ footer {
         width: 100%;
     }
 }
+
+/* =====================================
+   18. THEME CHOOSER
+===================================== */
+
+.theme-chooser {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s, border 0.2s;
+}
+
+/* Four theme colors */
+.theme-btn[data-theme="light"] {
+    background: #f5f5f5;
+}
+
+.theme-btn[data-theme="dark"] {
+    background: #263238;
+}
+
+.theme-btn[data-theme="green"] {
+    background: #246b4a;
+}
+
+.theme-btn[data-theme="purple"] {
+    background: #8e44ad;
+}
+
+/* Hover effect */
+.theme-btn:hover {
+    transform: scale(1.2);
+}
+
+/* Selected theme circle */
+.theme-btn.active {
+    border: 3px solid #d4a017;
+    transform: scale(1.15);
+}
+
+/* =====================================
+   19. THEME COLORS
+===================================== */
+
+/* Light Theme */
+:root,
+[data-theme="light"] {
+    --green: #246b4a;
+    --dark-green: #184e37;
+    --pale-green: #eaf5ee;
+    --background: #f6f8f6;
+    --text: #26342d;
+    --muted: #738078;
+    --border: #e2e9e4;
+    --surface: #ffffff;
+    --input-background: #ffffff;
+    --table-background: #f7faf8;
+    --stat-number: #184e37;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --green: #64b58b;
+    --dark-green: #8bd3a8;
+    --pale-green: #30483c;
+    --background: #18221d;
+    --text: #e6eee9;
+    --muted: #a0afa5;
+    --border: #35483d;
+    --surface: #243129;
+    --input-background: #304037;
+    --table-background: #2b3930;
+    --stat-number: #8bd3a8;
+}
+
+/* Green Theme */
+[data-theme="green"] {
+    --green: #246b4a;
+    --dark-green: #184e37;
+    --pale-green: #d5eadb;
+    --background: #e5f1e7;
+    --text: #234b32;
+    --muted: #66816e;
+    --border: #c6ddcb;
+    --surface: #f5fbf5;
+    --input-background: #ffffff;
+    --table-background: #eaf5ec;
+    --stat-number: #184e37;
+}
+
+/* Purple Theme */
+[data-theme="purple"] {
+    --green: #8050a5;
+    --dark-green: #593475;
+    --pale-green: #eee2f6;
+    --background: #f5eff9;
+    --text: #42304d;
+    --muted: #82728c;
+    --border: #e3d6ec;
+    --surface: #ffffff;
+    --input-background: #ffffff;
+    --table-background: #f7f1fa;
+    --stat-number: #593475;
+}
+
+/* =====================================
+   20. APPLY THEME COLORS
+===================================== */
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+.topbar,
+.stat-card,
+.panel {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.stat-card strong {
+    color: var(--stat-number);
+}
+
+input,
+select {
+    background: var(--input-background);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+th {
+    background: var(--table-background);
+}
+
+.btn-light {
+    background: var(--pale-green);
+    color: var(--green);
+}

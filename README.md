@@ -65,17 +65,7 @@ scm-project/
 
 ## Project Status
 
-Version 0.1 - Initial Development
-
-<<<<<<< HEAD
-## Current Development Status
-
-Initial project setup completed.
-
-Selected system features documented.
-
-Version: 0.1.0
-=======
+Version 0.1 - Initial Development.
 Version 0.1.0 - Initial Development completed.
->>>>>>> a970f63c43a1a7b7a13936d18648c41c90b8fb1d
+
 
