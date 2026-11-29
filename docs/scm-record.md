@@ -34,3 +34,14 @@ CR-01
 >>>>>>> a970f63c43a1a7b7a13936d18648c41c90b8fb1d
 
 Status: Approved
+
+## Branching Strategy
+
+main:
+Stable integrated version.
+
+feature/CR-02-ui-update:
+UI development.
+
+feature/CR-03-validation:
+Validation development.
