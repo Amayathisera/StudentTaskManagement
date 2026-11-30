@@ -21,10 +21,10 @@ Priority: High
 Approval: Approved
 
 Implementation commit:
-Pending
+Done
 
 Testing result:
-Pending
+Done
 
 Status: Done
 
@@ -48,11 +48,11 @@ Users can search lending borrower name.
 
 Priority: Medium
 
-Approval: Pending
+Approval: Done
 
 Implementation commit:
 done
 
 Testing result:
 done
-Status: In Progress
+Status: Done
