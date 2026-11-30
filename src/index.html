@@ -232,46 +232,67 @@
     </section>
 
 
-    <!-- LENDING RECORDS -->
-    <section class="panel">
+<!-- LENDING RECORDS -->
+<section class="panel">
 
-      <div class="panel-title">
+    <div class="panel-title">
 
         <div>
-          <h2>Lending Records</h2>
-          <p class="subtext">
-            Recent borrow and return activity.
-          </p>
+            <h2>Lending Records</h2>
+            <p class="subtext">
+                Search borrowers and view their lending history.
+            </p>
         </div>
 
-      </div>
+        <!-- BORROWER SEARCH -->
+        <div class="borrower-search">
 
-      <div class="table-wrap">
+            <input
+                type="text"
+                id="borrowerSearch"
+                placeholder="Search borrower name..."
+                aria-label="Search borrower name"
+            >
+
+            <button
+                type="button"
+                class="btn btn-light"
+                id="clearBorrowerSearch">
+                Clear
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- BORROWER SEARCH SUMMARY -->
+    <div id="borrowerSearchInfo" class="borrower-search-info hidden"></div>
+
+    <div class="table-wrap">
 
         <table>
 
-          <thead>
-            <tr>
-              <th>BOOK</th>
-              <th>BORROWER</th>
-              <th>BORROWED ON</th>
-              <th>RETURNED ON</th>
-              <th>STATUS / ACTION</th>
-            </tr>
-          </thead>
+            <thead>
+                <tr>
+                    <th>BOOK</th>
+                    <th>BORROWER</th>
+                    <th>BORROWED ON</th>
+                    <th>RETURNED ON</th>
+                    <th>STATUS / ACTION</th>
+                </tr>
+            </thead>
 
-          <tbody id="lendingTable"></tbody>
+            <tbody id="lendingTable"></tbody>
 
         </table>
 
-      </div>
+    </div>
 
-      <p id="emptyLending" class="empty hidden">
-        No lending records yet.
-      </p>
+    <p id="emptyLending" class="empty hidden">
+        No lending records found.
+    </p>
 
-    </section>
-
+</section>
 
     <!-- FOOTER -->
     <footer>

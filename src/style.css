@@ -619,3 +619,69 @@ th {
     background: var(--pale-green);
     color: var(--green);
 }
+
+
+/* =====================================
+   21. BORROWER SEARCH
+===================================== */
+
+.borrower-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.borrower-search input {
+    width: 250px;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--input-background);
+    color: var(--text);
+    font: inherit;
+}
+
+.borrower-search input:focus {
+    outline: 2px solid var(--pale-green);
+    border-color: var(--green);
+}
+
+.borrower-search-info {
+    background: var(--pale-green);
+    color: var(--text);
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.borrower-search-info.hidden {
+    display: none;
+}
+
+/* Responsive design */
+@media (max-width: 800px) {
+
+    .borrower-search {
+        width: 100%;
+    }
+
+    .borrower-search input {
+        flex: 1;
+        min-width: 0;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .borrower-search {
+        flex-wrap: wrap;
+    }
+
+    .borrower-search input {
+        width: 100%;
+    }
+
+}

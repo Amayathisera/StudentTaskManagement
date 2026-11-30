@@ -14,53 +14,54 @@ const addBookPanel = document.getElementById('addBookPanel');
 
 // Save data after any change.
 function saveData() {
-  localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
-  localStorage.setItem(LOANS_KEY, JSON.stringify(loans));
+    localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
+    localStorage.setItem(LOANS_KEY, JSON.stringify(loans));
 }
 
 // Count how many copies of a book are currently borrowed.
 function borrowedCount(bookId) {
-  return loans.filter(loan => loan.bookId === bookId && !loan.returnedOn).length;
+    return loans.filter(loan => loan.bookId === bookId && !loan.returnedOn).length;
 }
 
 function availableCount(book) {
-  return book.quantity - borrowedCount(book.id);
+    return book.quantity - borrowedCount(book.id);
 }
 
 // Create safe text elements instead of inserting user input as HTML.
 function makeCell(row, value) {
-  const cell = row.insertCell();
-  cell.textContent = value;
-  return cell;
+    const cell = row.insertCell();
+    cell.textContent = value;
+    return cell;
 }
 
 function makeButton(label, className, onClick, disabled = false) {
-  const button = document.createElement('button');
-  button.textContent = label;
-  button.className = 'btn ' + className;
-  button.disabled = disabled;
-  button.addEventListener('click', onClick);
-  return button;
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.className = 'btn ' + className;
+    button.disabled = disabled;
+    button.addEventListener('click', onClick);
+    return button;
 }
+
 
 // ======================================
 // 1. UPDATE DASHBOARD AND TABLES
 // ======================================
 
 function render() {
-  document.getElementById('totalBooks').textContent =
-    books.reduce((sum, book) => sum + book.quantity, 0);
+    document.getElementById('totalBooks').textContent =
+        books.reduce((sum, book) => sum + book.quantity, 0);
 
-  document.getElementById('borrowedBooks').textContent =
-    loans.filter(loan => !loan.returnedOn).length;
+    document.getElementById('borrowedBooks').textContent =
+        loans.filter(loan => !loan.returnedOn).length;
 
-  document.getElementById('availableBooks').textContent =
-    books.reduce((sum, book) => sum + availableCount(book), 0);
+    document.getElementById('availableBooks').textContent =
+        books.reduce((sum, book) => sum + availableCount(book), 0);
 
-  document.getElementById('totalTitles').textContent = books.length;
+    document.getElementById('totalTitles').textContent = books.length;
 
-  renderBooks();
-  renderLoans();
+    renderBooks();
+    renderLoans();
 }
 
 
@@ -70,123 +71,165 @@ function render() {
 
 function renderBooks() {
 
-  const tbody = document.getElementById('bookTable');
-  tbody.replaceChildren();
+    const tbody = document.getElementById('bookTable');
+    tbody.replaceChildren();
 
-  // Get search text
-  const search = document.getElementById('searchInput')
-    .value.trim().toLowerCase();
+    // Get search text
+    const search = document.getElementById('searchInput')
+        .value.trim().toLowerCase();
 
-  // Get selected category
-  const category = document.getElementById('searchCategory').value;
+    // Get selected category
+    const category = document.getElementById('searchCategory').value;
 
-  // Filter books by title, author and category
-  const matchingBooks = books.filter(book => {
+    // Filter books by title, author and category
+    const matchingBooks = books.filter(book => {
 
-    const matchesSearch =
-      (book.title + ' ' + book.author)
-        .toLowerCase()
-        .includes(search);
+        const matchesSearch =
+            (book.title + ' ' + book.author)
+                .toLowerCase()
+                .includes(search);
 
-    const matchesCategory =
-      category === '' || book.category === category;
+        const matchesCategory =
+            category === '' || book.category === category;
 
-    return matchesSearch && matchesCategory;
+        return matchesSearch && matchesCategory;
 
-  });
+    });
 
-  // Display matching books
-  matchingBooks.forEach(book => {
+    // Display matching books
+    matchingBooks.forEach(book => {
 
-    const row = tbody.insertRow();
+        const row = tbody.insertRow();
 
-    const nameCell = row.insertCell();
+        const nameCell = row.insertCell();
 
-    const title = document.createElement('span');
-    title.className = 'book-name';
-    title.textContent = book.title;
+        const title = document.createElement('span');
+        title.className = 'book-name';
+        title.textContent = book.title;
 
-    const author = document.createElement('span');
-    author.className = 'book-author';
-    author.textContent = 'by ' + book.author;
+        const author = document.createElement('span');
+        author.className = 'book-author';
+        author.textContent = 'by ' + book.author;
 
-    nameCell.append(title, author);
+        nameCell.append(title, author);
 
-    makeCell(row, book.category);
-    makeCell(row, book.quantity);
-    makeCell(row, availableCount(book));
+        makeCell(row, book.category);
+        makeCell(row, book.quantity);
+        makeCell(row, availableCount(book));
 
-    const actions = row.insertCell();
-    actions.className = 'actions';
+        const actions = row.insertCell();
+        actions.className = 'actions';
 
-    actions.append(
-      makeButton(
-        'Borrow',
-        'btn-light',
-        () => borrowBook(book.id),
-        availableCount(book) === 0
-      ),
+        actions.append(
+            makeButton(
+                'Borrow',
+                'btn-light',
+                () => borrowBook(book.id),
+                availableCount(book) === 0
+            ),
 
-      makeButton(
-        'Remove',
-        'btn-danger',
-        () => removeBook(book.id),
-        borrowedCount(book.id) > 0
-      )
-    );
+            makeButton(
+                'Remove',
+                'btn-danger',
+                () => removeBook(book.id),
+                borrowedCount(book.id) > 0
+            )
+        );
 
-  });
+    });
 
-  // Show message when no matching books exist
-  document.getElementById('emptyBooks')
-    .classList.toggle('hidden', matchingBooks.length > 0);
+    // Show message when no matching books exist
+    document.getElementById('emptyBooks')
+        .classList.toggle('hidden', matchingBooks.length > 0);
 }
 
 
 // ======================================
-// 3. DISPLAY LENDING RECORDS
+// 3. DISPLAY LENDING RECORDS + BORROWER SEARCH
 // ======================================
 
 function renderLoans() {
 
-  const tbody = document.getElementById('lendingTable');
-  tbody.replaceChildren();
+    const tbody = document.getElementById('lendingTable');
+    tbody.replaceChildren();
 
-  [...loans].reverse().forEach(loan => {
+    // Get borrower search text
+    const search = document.getElementById('borrowerSearch')
+        .value.trim().toLowerCase();
 
-    const row = tbody.insertRow();
+    // Filter lending records by borrower name
+    const matchingLoans = loans.filter(loan =>
+        loan.borrower.toLowerCase().includes(search)
+    );
 
-    makeCell(row, loan.bookTitle);
-    makeCell(row, loan.borrower);
-    makeCell(row, loan.borrowedOn);
-    makeCell(row, loan.returnedOn || '—');
+    // Display matching records
+    [...matchingLoans].reverse().forEach(loan => {
 
-    const status = row.insertCell();
+        const row = tbody.insertRow();
 
-    if (loan.returnedOn) {
+        makeCell(row, loan.bookTitle);
+        makeCell(row, loan.borrower);
+        makeCell(row, loan.borrowedOn);
+        makeCell(row, loan.returnedOn || '—');
 
-      const badge = document.createElement('span');
-      badge.className = 'badge badge-returned';
-      badge.textContent = 'Returned';
+        const status = row.insertCell();
 
-      status.append(badge);
+        if (loan.returnedOn) {
+
+            const badge = document.createElement('span');
+            badge.className = 'badge badge-returned';
+            badge.textContent = 'Returned';
+
+            status.append(badge);
+
+        } else {
+
+            status.append(
+                makeButton(
+                    'Return Book',
+                    'btn-light',
+                    () => returnBook(loan.id)
+                )
+            );
+
+        }
+
+    });
+
+    // Show message when no matching records exist
+    document.getElementById('emptyLending')
+        .classList.toggle('hidden', matchingLoans.length > 0);
+
+    // Display search information
+    const info = document.getElementById('borrowerSearchInfo');
+
+    if (search !== '') {
+
+        info.classList.remove('hidden');
+
+        if (matchingLoans.length > 0) {
+
+            info.textContent =
+                matchingLoans.length +
+                ' lending record(s) found for "' +
+                document.getElementById('borrowerSearch').value.trim() +
+                '"';
+
+        } else {
+
+            info.textContent =
+                'No lending records found for "' +
+                document.getElementById('borrowerSearch').value.trim() +
+                '"';
+
+        }
 
     } else {
 
-      status.append(
-        makeButton(
-          'Return Book',
-          'btn-light',
-          () => returnBook(loan.id)
-        )
-      );
+        info.classList.add('hidden');
 
     }
 
-  });
-
-  document.getElementById('emptyLending')
-    .classList.toggle('hidden', loans.length > 0);
 }
 
 
@@ -196,59 +239,59 @@ function renderLoans() {
 
 bookForm.addEventListener('submit', event => {
 
-  event.preventDefault();
+    event.preventDefault();
 
-  const title = document.getElementById('bookTitle').value.trim();
-  const author = document.getElementById('bookAuthor').value.trim();
-  const category = document.getElementById('bookCategory').value;
+    const title = document.getElementById('bookTitle').value.trim();
+    const author = document.getElementById('bookAuthor').value.trim();
+    const category = document.getElementById('bookCategory').value;
 
-  const quantity = Number(
-    document.getElementById('bookQuantity').value
-  );
+    const quantity = Number(
+        document.getElementById('bookQuantity').value
+    );
 
-  // Validate inputs
-  if (
-    !title ||
-    !author ||
-    !Number.isInteger(quantity) ||
-    quantity < 1 ||
-    quantity > 999
-  ) {
+    // Validate inputs
+    if (
+        !title ||
+        !author ||
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > 999
+    ) {
 
-    alert('Enter a title, author and quantity between 1 and 999.');
-    return;
+        alert('Enter a title, author and quantity between 1 and 999.');
+        return;
 
-  }
+    }
 
-  // Check whether the book already exists
-  const existing = books.find(book =>
-    book.title.toLowerCase() === title.toLowerCase() &&
-    book.author.toLowerCase() === author.toLowerCase()
-  );
+    // Check whether the book already exists
+    const existing = books.find(book =>
+        book.title.toLowerCase() === title.toLowerCase() &&
+        book.author.toLowerCase() === author.toLowerCase()
+    );
 
-  if (existing) {
+    if (existing) {
 
-    // Increase quantity if book already exists
-    existing.quantity += quantity;
+        // Increase quantity if book already exists
+        existing.quantity += quantity;
 
-  } else {
+    } else {
 
-    // Add a new book
-    books.push({
-      id: crypto.randomUUID(),
-      title,
-      author,
-      category,
-      quantity
-    });
+        // Add a new book
+        books.push({
+            id: crypto.randomUUID(),
+            title,
+            author,
+            category,
+            quantity
+        });
 
-  }
+    }
 
-  saveData();
-  render();
+    saveData();
+    render();
 
-  bookForm.reset();
-  addBookPanel.classList.add('hidden');
+    bookForm.reset();
+    addBookPanel.classList.add('hidden');
 
 });
 
@@ -259,33 +302,33 @@ bookForm.addEventListener('submit', event => {
 
 function borrowBook(bookId) {
 
-  const book = books.find(item => item.id === bookId);
+    const book = books.find(item => item.id === bookId);
 
-  if (!book || availableCount(book) < 1) return;
+    if (!book || availableCount(book) < 1) return;
 
-  const borrower = prompt('Enter the borrower name:');
+    const borrower = prompt('Enter the borrower name:');
 
-  if (borrower === null) return;
+    if (borrower === null) return;
 
-  if (!borrower.trim()) {
+    if (!borrower.trim()) {
 
-    alert('Borrower name is required.');
-    return;
+        alert('Borrower name is required.');
+        return;
 
-  }
+    }
 
-  // Add lending record
-  loans.push({
-    id: crypto.randomUUID(),
-    bookId,
-    bookTitle: book.title,
-    borrower: borrower.trim(),
-    borrowedOn: new Date().toLocaleDateString('en-CA'),
-    returnedOn: null
-  });
+    // Add lending record
+    loans.push({
+        id: crypto.randomUUID(),
+        bookId,
+        bookTitle: book.title,
+        borrower: borrower.trim(),
+        borrowedOn: new Date().toLocaleDateString('en-CA'),
+        returnedOn: null
+    });
 
-  saveData();
-  render();
+    saveData();
+    render();
 
 }
 
@@ -296,14 +339,14 @@ function borrowBook(bookId) {
 
 function returnBook(loanId) {
 
-  const loan = loans.find(item => item.id === loanId);
+    const loan = loans.find(item => item.id === loanId);
 
-  if (!loan || loan.returnedOn) return;
+    if (!loan || loan.returnedOn) return;
 
-  loan.returnedOn = new Date().toLocaleDateString('en-CA');
+    loan.returnedOn = new Date().toLocaleDateString('en-CA');
 
-  saveData();
-  render();
+    saveData();
+    render();
 
 }
 
@@ -314,20 +357,20 @@ function returnBook(loanId) {
 
 function removeBook(bookId) {
 
-  if (borrowedCount(bookId) > 0) {
+    if (borrowedCount(bookId) > 0) {
 
-    alert('Return all borrowed copies before removing this book.');
-    return;
+        alert('Return all borrowed copies before removing this book.');
+        return;
 
-  }
+    }
 
-  if (!confirm('Remove this book from the collection?')) return;
+    if (!confirm('Remove this book from the collection?')) return;
 
-  books = books.filter(book => book.id !== bookId);
+    books = books.filter(book => book.id !== bookId);
 
-  // Previous lending history remains available.
-  saveData();
-  render();
+    // Previous lending history remains available.
+    saveData();
+    render();
 
 }
 
@@ -337,13 +380,13 @@ function removeBook(bookId) {
 // ======================================
 
 document.getElementById('showAddForm')
-  .addEventListener('click', () => {
+    .addEventListener('click', () => {
 
-    addBookPanel.classList.remove('hidden');
+        addBookPanel.classList.remove('hidden');
 
-    document.getElementById('bookTitle').focus();
+        document.getElementById('bookTitle').focus();
 
-  });
+    });
 
 
 // ======================================
@@ -351,11 +394,11 @@ document.getElementById('showAddForm')
 // ======================================
 
 document.getElementById('cancelAdd')
-  .addEventListener('click', () => {
+    .addEventListener('click', () => {
 
-    addBookPanel.classList.add('hidden');
+        addBookPanel.classList.add('hidden');
 
-  });
+    });
 
 
 // ======================================
@@ -363,20 +406,39 @@ document.getElementById('cancelAdd')
 // ======================================
 
 document.getElementById('searchInput')
-  .addEventListener('input', renderBooks);
+    .addEventListener('input', renderBooks);
 
 
 // ======================================
-// 11. SEARCH BY CATEGORY (NEW FEATURE)
+// 11. SEARCH BY CATEGORY
 // ======================================
 
 document.getElementById('searchCategory')
-  .addEventListener('change', renderBooks);
+    .addEventListener('change', renderBooks);
 
 
- // ======================================
- // 12. THEME SELECTION
- // ======================================
+// ======================================
+// 12. SEARCH LENDING RECORDS BY BORROWER
+// ======================================
+
+// Search borrower while typing
+document.getElementById('borrowerSearch')
+    .addEventListener('input', renderLoans);
+
+// Clear borrower search
+document.getElementById('clearBorrowerSearch')
+    .addEventListener('click', () => {
+
+        document.getElementById('borrowerSearch').value = '';
+
+        renderLoans();
+
+    });
+
+
+// ======================================
+// 13. THEME SELECTION
+// ======================================
 
 // Get all theme buttons
 const themeButtons = document.querySelectorAll('.theme-btn');
@@ -423,7 +485,7 @@ themeButtons.forEach(button => {
 
 
 // ======================================
-// 13. LOAD WEBSITE
+// 14. LOAD WEBSITE
 // ======================================
 
 render();
