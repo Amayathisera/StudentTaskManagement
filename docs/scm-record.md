@@ -25,6 +25,44 @@ Included Changes:
 
 Status: Approved
 
+Final Baseline
+
+Baseline ID: BL-02
+
+Version: v1.0.0
+
+Changes Included:
+
+CR-01
+
+CR-02
+
+CR-03
+
+CR-04
+
+Branches:
+
+main
+
+feature/CR-02-ui
+
+feature/CR-03-validation
+
+feature/CR-04-final-improvement
+
+Conflicts:
+
+CON-01
+
+Pull Requests:
+
+PR-01
+
+Final Status:
+
+Approved
+
 ## Branching Strategy
 
 main:
@@ -43,3 +81,4 @@ CR-03 Validation: PASS
 Existing functionality: PASS
 
 Overall: PASS
+
